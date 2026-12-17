@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Preparation · Technology Vocabulary</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --azul: #2989d8; --azul-oscuro: #1e5799; --navy: #0b1f3a; --navy2: #122a4d;
+    --verde: #27ae60; --amarillo: #f39c12; --rojo: #e74c3c; --rosa: #ff6b9d;
+    --morado: #9b59b6; --gris: #f4f7fa; --texto: #2c3e50;
+  }
+  body {
+    font-family: 'Nunito', sans-serif; background: var(--gris); color: var(--texto);
+    display: flex; min-height: 100vh; overflow-x: hidden;
+  }
+  /* SIDEBAR */
+  .sidebar {
+    width: 280px; background: linear-gradient(180deg, var(--navy) 0%, var(--navy2) 100%);
+    color: white; padding: 25px 15px; display: flex; flex-direction: column; gap: 6px;
+    position: fixed; height: 100vh; box-shadow: 6px 0 30px rgba(0,0,0,0.2);
+    z-index: 100; overflow-y: auto;
+  }
+  .sidebar::-webkit-scrollbar { width: 6px; }
+  .sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 3px; }
+  .logo {
+    font-family: 'Baloo 2', cursive; font-size: 1.3rem; font-weight: 800; margin-bottom: 22px;
+    padding: 15px; display: flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.1); border-radius: 16px; letter-spacing: 0.5px; line-height: 1.1;
+  }
+  .logo-emoji { font-size: 1.9rem; animation: fly 3s ease-in-out infinite; }
+  @keyframes fly { 0%,100%{transform:translateY(0) rotate(-5deg);}50%{transform:translateY(-5px) rotate(5deg);} }
+  .sidebar-section-title { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.5; padding: 15px 15px 5px; font-weight: 700; }
+  .sidebar-item {
+    padding: 13px 16px; border-radius: 12px; cursor: pointer; transition: all 0.25s;
+    display: flex; align-items: center; gap: 12px; font-weight: 700; color: rgba(255,255,255,0.85);
+    font-size: 0.92rem; border: none; background: none; text-align: left; width: 100%; font-family: inherit;
+  }
+  .sidebar-item:hover { background: rgba(255,255,255,0.12); color: white; transform: translateX(5px); }
+  .sidebar-item.active { background: white; color: var(--navy); box-shadow: 0 8px 25px rgba(0,0,0,0.25); }
+  .sidebar-item .icon { font-size: 1.3rem; }
+
+  /* MAIN */
+  .main { margin-left: 280px; flex: 1; min-height: 100vh; }
+  .topbar {
+    background: white; padding: 18px 40px; display: flex; justify-content: space-between;
+    align-items: center; box-shadow: 0 2px 20px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 50;
+  }
+  .topbar-info h1 { font-family: 'Baloo 2', cursive; font-size: 1.6rem; color: var(--navy); font-weight: 800; }
+  .topbar-info p { font-size: 0.85rem; color: #7f8c8d; margin-top: 2px; }
+  .topbar-stats { display: flex; gap: 12px; align-items: center; }
+  .stat-pill {
+    background: linear-gradient(135deg, #fff5e6, #ffe8cc); padding: 8px 16px; border-radius: 25px;
+    font-weight: 800; font-size: 0.85rem; display: flex; align-items: center; gap: 6px;
+    color: var(--amarillo); border: 2px solid #ffd699;
+  }
+  .stat-pill.verde { background: linear-gradient(135deg, #e6f9ed, #c8f0d6); color: var(--verde); border-color: #a3e4b8; }
+  .stat-pill.rosa { background: linear-gradient(135deg, #e6f0ff, #cce0ff); color: var(--azul); border-color: #a8c8f0; }
+
+  .contenido { padding: 30px 40px 60px; }
+  .vista { display: none; }
+  .vista.activa { display: block; animation: fadeUp 0.4s ease; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(15px);} to{opacity:1;transform:translateY(0);} }
+
+  .tabs-actividades {
+    display: flex; gap: 8px; margin-bottom: 25px; flex-wrap: wrap; background: white; padding: 8px;
+    border-radius: 18px; box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+  }
+  .tab-btn {
+    padding: 10px 18px; border-radius: 12px; border: none; background: transparent; cursor: pointer;
+    font-weight: 700; color: #7f8c8d; font-size: 0.85rem; transition: all 0.25s; font-family: inherit;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .tab-btn:hover { background: #f4f7fa; color: var(--azul); }
+  .tab-btn.active { background: linear-gradient(135deg, var(--navy), var(--navy2)); color: white; box-shadow: 0 4px 15px rgba(11,31,58,0.35); }
+
+  /* Vocabulary */
+  .grid-vocab { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+  .vocab-card {
+    background: white; border-radius: 18px; padding: 20px 15px; text-align: center; cursor: pointer;
+    transition: all 0.3s; border: 3px solid #f0f4f8; position: relative; overflow: hidden;
+  }
+  .vocab-card:hover { transform: translateY(-6px) scale(1.02); border-color: var(--azul); box-shadow: 0 15px 35px rgba(41,137,216,0.2); }
+  .vocab-card .vocab-emoji { font-size: 2.5rem; display: block; margin-bottom: 10px; line-height: 1; transition: transform 0.3s; }
+  .vocab-card:hover .vocab-emoji { transform: scale(1.15) rotate(-5deg); }
+  .vocab-card .vocab-palabra { font-family: 'Baloo 2', cursive; font-size: 1.05rem; font-weight: 800; color: var(--navy); margin-bottom: 3px; }
+  .vocab-card .vocab-traduccion { font-size: 0.82rem; color: #95a5a6; font-weight: 600; }
+  .audio-indicator { position: absolute; top: 10px; right: 10px; width: 28px; height: 28px; background: var(--azul); border-radius: 50%; color: white; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; opacity: 0; transition: opacity 0.3s; }
+  .vocab-card:hover .audio-indicator { opacity: 1; }
+
+  /* Reading */
+  .reading-box { background: white; border-radius: 20px; padding: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); line-height: 1.8; font-size: 1.05rem; color: #34495e; }
+  .reading-box h3 { font-family: 'Baloo 2', cursive; color: var(--navy); margin-bottom: 15px; font-size: 1.5rem; }
+  .reading-q { margin-top: 25px; padding-top: 20px; border-top: 2px solid #e1ecf7; }
+  .reading-q h4 { font-family: 'Baloo 2'; color: var(--navy); margin-bottom: 10px; }
+  .reading-opt { display: block; padding: 12px 16px; margin: 8px 0; border: 2px solid #e1ecf7; border-radius: 12px; cursor: pointer; font-weight: 600; transition: all 0.2s; }
+  .reading-opt:hover { border-color: var(--azul); background: #eaf4ff; }
+  .reading-opt.correct { background: #d5f4e6; border-color: var(--verde); color: var(--verde); }
+  .reading-opt.wrong { background: #fde2e2; border-color: var(--rojo); color: var(--rojo); }
+
+  /* Listening / Dictation */
+  .listening-box { background: linear-gradient(135deg, #f8fbff, #eaf4ff); border-radius: 20px; padding: 30px; text-align: center; margin-bottom: 20px; border: 3px dashed #c5dff5; }
+  .listening-icon { font-size: 4rem; margin-bottom: 15px; display: block; cursor: pointer; transition: transform 0.3s; }
+  .listening-icon:hover { transform: scale(1.1); }
+  .listening-box h3 { font-family: 'Baloo 2', cursive; color: var(--navy); margin-bottom: 8px; font-size: 1.3rem; }
+  .listening-box p { color: #7f8c8d; font-size: 0.9rem; margin-bottom: 18px; }
+  .play-btn { background: linear-gradient(135deg, var(--verde), #1e8449); color: white; border: none; padding: 14px 32px; border-radius: 25px; font-weight: 800; font-size: 1rem; cursor: pointer; box-shadow: 0 6px 0 #1e8449; transition: all 0.15s; font-family: inherit; }
+  .play-btn:hover { background: #2ecc71; }
+  .play-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #1e8449; }
+
+  .dictation-box { background: white; border-radius: 20px; padding: 26px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); margin-bottom: 20px; }
+  .dictation-box h3 { font-family: 'Baloo 2', cursive; color: var(--navy); margin-bottom: 12px; }
+  .dictation-prompt { font-size: 1rem; color: #7f8c8d; margin-bottom: 15px; }
+  .dictation-textarea { width: 100%; min-height: 80px; padding: 14px; border: 3px solid #e1ecf7; border-radius: 14px; font-size: 1rem; font-family: inherit; font-weight: 600; resize: vertical; }
+  .dictation-textarea:focus { outline: none; border-color: var(--azul); }
+  .dictation-check { background: var(--azul); color: white; border: none; padding: 12px 24px; border-radius: 12px; font-weight: 700; cursor: pointer; margin-top: 10px; font-family: inherit; }
+  .dictation-check:hover { background: var(--azul-oscuro); }
+  .dictation-feedback { margin-top: 12px; font-weight: 700; font-size: 1rem; min-height: 24px; }
+  .dictation-feedback.ok { color: var(--verde); }
+  .dictation-feedback.err { color: var(--rojo); }
+
+  /* Writing */
+  .writing-box { background: white; border-radius: 20px; padding: 26px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); margin-bottom: 20px; }
+  .writing-box h3 { font-family: 'Baloo 2', cursive; color: var(--navy); margin-bottom: 12px; }
+  .writing-prompt { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 12px; line-height: 1.5; }
+  .writing-textarea { width: 100%; min-height: 120px; padding: 14px; border: 3px solid #e1ecf7; border-radius: 14px; font-size: 1rem; font-family: inherit; font-weight: 600; resize: vertical; }
+  .writing-textarea:focus { outline: none; border-color: var(--azul); }
+  .writing-check { background: var(--azul); color: white; border: none; padding: 12px 24px; border-radius: 12px; font-weight: 700; cursor: pointer; margin-top: 10px; font-family: inherit; }
+  .writing-check:hover { background: var(--azul-oscuro); }
+  .writing-feedback { margin-top: 12px; font-weight: 700; font-size: 1rem; min-height: 24px; }
+  .writing-feedback.ok { color: var(--verde); }
+  .writing-feedback.err { color: var(--rojo); }
+  .word-count { font-size: 0.85rem; color: #95a5a6; margin-top: 5px; }
+
+  /* Speaking */
+  .speaking-box { background: white; border-radius: 20px; padding: 26px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); margin-bottom: 20px; }
+  .speaking-box h3 { font-family: 'Baloo 2', cursive; color: var(--navy); margin-bottom: 12px; }
+  .speaking-prompt { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 12px; line-height: 1.5; }
+  .speaking-controls { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+  .mic-btn { width: 50px; height: 50px; border-radius: 50%; background: var(--rojo); color: white; border: none; font-size: 20px; cursor: pointer; box-shadow: 0 4px 12px rgba(231,76,60,0.35); transition: all 0.15s; }
+  .mic-btn:hover { transform: scale(1.06); }
+  .mic-btn.listening { animation: pulseMic 1s infinite; background: #c0392b; }
+  @keyframes pulseMic { 0%{box-shadow:0 0 0 0 rgba(231,76,60,0.6);}70%{box-shadow:0 0 0 20px rgba(231,76,60,0);}100%{box-shadow:0 0 0 0 rgba(231,76,60,0);} }
+  .speaking-transcript { min-height: 24px; font-size: 0.95rem; color: #7f8c8d; font-style: italic; margin: 8px 0; }
+  .speaking-feedback { font-weight: 700; font-size: 1rem; min-height: 24px; }
+  .speaking-feedback.ok { color: var(--verde); }
+  .speaking-feedback.err { color: var(--rojo); }
+
+  /* Grammar */
+  .grammar-box { background: white; border-radius: 20px; padding: 26px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); margin-bottom: 20px; border-left: 6px solid var(--amarillo); }
+  .grammar-box h3 { font-family: 'Baloo 2', cursive; color: var(--amarillo); font-size: 1.3rem; margin-bottom: 15px; }
+  .grammar-q { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 12px; }
+  .grammar-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .grammar-opt { padding: 12px; border: 2px solid #e1ecf7; border-radius: 12px; cursor: pointer; font-weight: 700; text-align: center; transition: all 0.2s; }
+  .grammar-opt:hover { border-color: var(--azul); }
+  .grammar-opt.correct { background: #d5f4e6; border-color: var(--verde); color: var(--verde); }
+  .grammar-opt.wrong { background: #fde2e2; border-color: var(--rojo); color: var(--rojo); }
+  .grammar-feedback { margin-top: 10px; font-weight: 700; min-height: 20px; }
+
+  /* Exam */
+  .exam-start { text-align: center; padding: 50px 20px; }
+  .exam-start h2 { font-family: 'Baloo 2', cursive; color: var(--navy); font-size: 2rem; margin-bottom: 15px; }
+  .exam-start p { color: #7f8c8d; font-size: 1rem; margin-bottom: 25px; }
+  .exam-btn { background: linear-gradient(135deg, var(--verde), #1e8449); color: white; border: none; padding: 16px 40px; border-radius: 30px; font-weight: 800; font-size: 1.1rem; cursor: pointer; font-family: inherit; box-shadow: 0 8px 25px rgba(39,174,96,0.35); transition: all 0.2s; }
+  .exam-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(39,174,96,0.45); }
+  .exam-container { max-width: 800px; margin: 0 auto; }
+  .exam-question-card { background: white; border-radius: 22px; padding: 30px; box-shadow: 0 8px 30px rgba(0,0,0,0.08); margin-bottom: 20px; }
+  .exam-q-type { display: inline-block; padding: 5px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; }
+  .exam-q-type.mcq { background: #e8f4fd; color: var(--azul); }
+  .exam-q-type.dict { background: #f3e8ff; color: var(--morado); }
+  .exam-q-text { font-family: 'Baloo 2', cursive; font-size: 1.3rem; color: var(--navy); margin-bottom: 18px; line-height: 1.4; }
+  .exam-options { display: grid; gap: 10px; }
+  .exam-opt { background: #f8fbff; border: 3px solid #e1ecf7; border-radius: 14px; padding: 14px 18px; cursor: pointer; font-weight: 700; font-size: 0.95rem; transition: all 0.2s; font-family: inherit; text-align: left; }
+  .exam-opt:hover { border-color: var(--azul); background: #eaf4ff; }
+  .exam-opt.correct { background: #d5f4e6; border-color: var(--verde); color: var(--verde); }
+  .exam-opt.wrong { background: #fde2e2; border-color: var(--rojo); color: var(--rojo); }
+  .exam-opt:disabled { pointer-events: none; opacity: 0.8; }
+  .exam-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+  .exam-progress { font-weight: 800; color: var(--muted); font-size: 0.9rem; }
+  .exam-next { background: var(--azul); color: white; border: none; padding: 12px 28px; border-radius: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .exam-next:hover { background: var(--azul-oscuro); }
+  .exam-next:disabled { opacity: 0.4; cursor: not-allowed; }
+  .exam-score { text-align: center; padding: 30px; background: white; border-radius: 22px; box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+  .exam-score h2 { font-family: 'Baloo 2', cursive; color: var(--navy); font-size: 2rem; }
+  .exam-score .big { font-size: 4rem; font-weight: 900; color: var(--amarillo); font-family: 'Baloo 2', cursive; margin: 15px 0; }
+  .exam-score .sub { color: #7f8c8d; font-size: 1rem; margin-bottom: 20px; }
+  .exam-score .breakdown { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; }
+  .exam-score .bd-item { background: #f4f7fa; padding: 15px 25px; border-radius: 15px; min-width: 120px; }
+  .exam-score .bd-item .val { font-size: 1.8rem; font-weight: 900; color: var(--azul); font-family: 'Baloo 2', cursive; }
+  .exam-score .bd-item .label { font-size: 0.75rem; text-transform: uppercase; color: #95a5a6; font-weight: 700; }
+
+  @media (max-width: 900px) {
+    .sidebar { width: 220px; }
+    .main { margin-left: 220px; }
+    .contenido { padding: 20px; }
+    .topbar { padding: 15px 20px; }
+  }
+  @media (max-width: 700px) {
+    body { flex-direction: column; }
+    .sidebar { position: relative; width: 100%; height: auto; flex-direction: row; overflow-x: auto; padding: 12px; gap: 8px; }
+    .sidebar .logo { margin-bottom: 0; padding: 8px 12px; font-size: 0.9rem; white-space: nowrap; }
+    .sidebar-section-title { display: none; }
+    .sidebar-item { white-space: nowrap; padding: 10px 14px; font-size: 0.85rem; }
+    .main { margin-left: 0; }
+    .topbar { flex-direction: column; gap: 10px; align-items: flex-start; }
+    .topbar-info h1 { font-size: 1.3rem; }
+    .score-panel .score-big { font-size: 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="logo">
+    <span class="logo-emoji">📘</span>
+    <span>IELTS<br><small style="font-size:0.65rem;opacity:0.7;">TECH VOCAB</small></span>
+  </div>
+
+  <button class="sidebar-item active" onclick="mostrarVista('home', this)">
+    <span class="icon">🏠</span> Home
+  </button>
+
+  <div class="sidebar-section-title">Skills</div>
+  <button class="sidebar-item" onclick="mostrarVista('vocab', this)">
+    <span class="icon">📚</span> Vocabulary
+  </button>
+  <button class="sidebar-item" onclick="mostrarVista('reading', this)">
+    <span class="icon">📖</span> Reading
+  </button>
+  <button class="sidebar-item" onclick="mostrarVista('listening', this)">
+    <span class="icon">🎧</span> Listening
+  </button>
+  <button class="sidebar-item" onclick="mostrarVista('writing', this)">
+    <span class="icon">✍️</span> Writing
+  </button>
+  <button class="sidebar-item" onclick="mostrarVista('speaking', this)">
+    <span class="icon">🎙️</span> Speaking
+  </button>
+  <button class="sidebar-item" onclick="mostrarVista('grammar', this)">
+    <span class="icon">📝</span> Grammar
+  </button>
+  <button class="sidebar-item" onclick="mostrarVista('exam', this)">
+    <span class="icon">🎯</span> Exam Simulation
+  </button>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <header class="topbar">
+    <div class="topbar-info">
+      <h1 id="tituloTop">IELTS Preparation · Technology Vocabulary</h1>
+      <p id="subtituloTop">Master technology vocabulary for IELTS Reading, Writing, Listening, and Speaking.</p>
+    </div>
+    <div class="topbar-stats">
+      <div class="stat-pill">⭐ <span id="xp">0</span> XP</div>
+      <div class="stat-pill verde">✅ <span id="aciertos">0</span> correct</div>
+      <div class="stat-pill rosa">📊 <span id="porcentaje">0</span>%</div>
+    </div>
+  </header>
+
+  <div class="contenido">
+    <!-- HOME -->
+    <div id="vistaHome" class="vista activa">
+      <h2 style="font-family:'Baloo 2';color:var(--navy);margin-bottom:8px;font-size:1.8rem;">📘 Welcome to IELTS Technology Prep</h2>
+      <p style="color:#7f8c8d;margin-bottom:25px;">Choose a skill to practise. All exercises focus on technology vocabulary for IELTS.</p>
+      <div class="grid-vocab" style="grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));">
+        <div class="vocab-card" onclick="mostrarVista('vocab', null)" style="cursor:pointer;">
+          <span class="vocab-emoji">📚</span>
+          <div class="vocab-palabra">Vocabulary</div>
+          <div class="vocab-traduccion">20 key technology words</div>
+        </div>
+        <div class="vocab-card" onclick="mostrarVista('reading', null)" style="cursor:pointer;">
+          <span class="vocab-emoji">📖</span>
+          <div class="vocab-palabra">Reading</div>
+          <div class="vocab-traduccion">Passage + comprehension</div>
+        </div>
+        <div class="vocab-card" onclick="mostrarVista('listening', null)" style="cursor:pointer;">
+          <span class="vocab-emoji">🎧</span>
+          <div class="vocab-palabra">Listening</div>
+          <div class="vocab-traduccion">Dictation practice</div>
+        </div>
+        <div class="vocab-card" onclick="mostrarVista('writing', null)" style="cursor:pointer;">
+          <span class="vocab-emoji">✍️</span>
+          <div class="vocab-palabra">Writing</div>
+          <div class="vocab-traduccion">Task 2 prompts</div>
+        </div>
+        <div class="vocab-card" onclick="mostrarVista('speaking', null)" style="cursor:pointer;">
+          <span class="vocab-emoji">🎙️</span>
+          <div class="vocab-palabra">Speaking</div>
+          <div class="vocab-traduccion">Part 2 & 3 practice</div>
+        </div>
+        <div class="vocab-card" onclick="mostrarVista('grammar', null)" style="cursor:pointer;">
+          <span class="vocab-emoji">📝</span>
+          <div class="vocab-palabra">Grammar</div>
+          <div class="vocab-traduccion">Passive, conditionals, comparatives</div>
+        </div>
+        <div class="vocab-card" onclick="mostrarVista('exam', null)" style="cursor:pointer;">
+          <span class="vocab-emoji">🎯</span>
+          <div class="vocab-palabra">Exam Simulation</div>
+          <div class="vocab-traduccion">Mixed test</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VOCAB -->
+    <div id="vistaVocab" class="vista">
+      <h2 style="font-family:'Baloo 2';color:var(--navy);margin-bottom:8px;">📚 Technology Vocabulary</h2>
+      <p style="color:#7f8c8d;margin-bottom:20px;">Click each card to hear the pronunciation.</p>
+      <div class="grid-vocab" id="vocabGrid"></div>
+    </div>
+
+    <!-- READING -->
+    <div id="vistaReading" class="vista">
+      <h2 style="font-family:'Baloo 2';color:var(--navy);margin-bottom:8px;">📖 Reading Comprehension</h2>
+      <p style="color:#7f8c8d;margin-bottom:20px;">Read the passage and answer the questions.</p>
+      <div class="reading-box" id="readingBox"></div>
+    </div>
+
+    <!-- LISTENING -->
+    <div id="vistaListening" class="vista">
+      <h2 style="font-family:'Baloo 2';color:var(--navy);margin-bottom:8px;">🎧 Listening &amp; Dictation</h2>
+      <p style="color:#7f8c8d;margin-bottom:20px;">Listen to each sentence and type what you hear.</p>
+      <div id="dictContainer"></div>
+    </div>
+
+    <!-- WRITING -->
+    <div id="vistaWriting" class="vista">
+      <h2 style="font-family:'Baloo 2';color:var(--navy);margin-bottom:8px;">✍️ Writing Task 2</h2>
+      <p style="color:#7f8c8d;margin-bottom:20px;">Write a short paragraph. Use the technology vocabulary.</p>
+      <div id="writingContainer"></div>
+    </div>
+
+    <!-- SPEAKING -->
+    <div id="vistaSpeaking" class="vista">
+      <h2 style="font-family:'Baloo 2';color:var(--navy);margin-bottom:8px;">🎙️ Speaking Practice</h2>
+      <p style="color:#7f8c8d;margin-bottom:20px;">Speak your answer. The microphone will check keywords.</p>
+      <div id="speakingContainer"></div>
+    </div>
+
+    <!-- GRAMMAR -->
+    <div id="vistaGrammar" class="vista">
+      <h2 style="font-family:'Baloo 2';color:var(--navy);margin-bottom:8px;">📝 Grammar for IELTS</h2>
+      <p style="color:#7f8c8d;margin-bottom:20px;">Technology-themed grammar questions.</p>
+      <div id="grammarContainer"></div>
+    </div>
+
+    <!-- EXAM -->
+    <div id="vistaExam" class="vista">
+      <div id="examContainer"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+/* =====================================================
+   VOCABULARY DATA
+   ===================================================== */
+const VOCAB = [
+  { word: "artificial intelligence", emoji: "🤖", def: "The ability of machines to think and learn", example: "Artificial intelligence is changing how we work." },
+  { word: "automation", emoji: "⚙️", def: "Using machines to do work automatically", example: "Automation increases productivity in factories." },
+  { word: "digital", emoji: "💻", def: "Using computer technology", example: "Digital communication is faster than letters." },
+  { word: "innovation", emoji: "💡", def: "A new idea or method", example: "Technological innovation drives economic growth." },
+  { word: "privacy", emoji: "🔒", def: "The state of being free from public attention", example: "Online privacy is a major concern." },
+  { word: "cybersecurity", emoji: "🛡️", def: "Protecting computer systems from attacks", example: "Cybersecurity is important for banks." },
+  { word: "social media", emoji: "📱", def: "Websites and apps for sharing content", example: "Social media connects people worldwide." },
+  { word: "smartphone", emoji: "📲", def: "A mobile phone with computer features", example: "Most people use smartphones every day." },
+  { word: "algorithm", emoji: "🧮", def: "A set of rules for solving a problem", example: "Search engines use algorithms to rank pages." },
+  { word: "data", emoji: "📊", def: "Facts and information collected for analysis", example: "Big data helps companies understand customers." },
+  { word: "virtual reality", emoji: "🕶️", def: "Computer-generated environment", example: "Virtual reality is used in education." },
+  { word: "augmented reality", emoji: "📱", def: "Technology that adds digital images to the real world", example: "Augmented reality apps overlay information on cameras." },
+  { word: "blockchain", emoji: "⛓️", def: "A secure digital record of transactions", example: "Blockchain technology powers cryptocurrencies." },
+  { word: "cloud computing", emoji: "☁️", def: "Using the internet to store and process data", example: "Cloud computing allows remote work." },
+  { word: "e-commerce", emoji: "🛒", def: "Buying and selling online", example: "E-commerce has grown rapidly." },
+  { word: "device", emoji: "📱", def: "A piece of equipment with a specific function", example: "This device measures air quality." },
+  { word: "network", emoji: "🌐", def: "A group of connected computers", example: "The company network is secure." },
+  { word: "software", emoji: "💿", def: "Programs used by a computer", example: "The software needs an update." },
+  { word: "hardware", emoji: "🖥️", def: "Physical parts of a computer", example: "Hardware includes the keyboard and screen." },
+  { word: "streaming", emoji: "🎬", def: "Playing media directly from the internet", example: "Streaming services are popular." }
+];
+
+/* =====================================================
+   READING DATA
+   ===================================================== */
+const READING = {
+  title: "The Impact of Technology on Society",
+  passage: "Technology has transformed the way we live, work, and communicate. The rise of artificial intelligence and automation has increased productivity in many industries, but it has also raised concerns about job losses. Smartphones and social media have made information more accessible, yet they have also created issues related to privacy and mental health. Cybersecurity has become a critical field as more of our data is stored online. Cloud computing allows businesses to operate remotely, and e-commerce has changed how people shop. While technology brings many benefits, it is important to consider its ethical and social implications. Governments and companies must work together to ensure that technological innovation benefits everyone.",
+  questions: [
+    { q: "What has increased productivity in many industries?", options: ["Social media", "Artificial intelligence and automation", "Smartphones", "Cloud computing"], correct: 1 },
+    { q: "What concern is mentioned about social media?", options: ["It is too expensive", "It causes job losses", "It raises privacy and mental health issues", "It is difficult to use"], correct: 2 },
+    { q: "Why has cybersecurity become critical?", options: ["Because more data is stored online", "Because smartphones are popular", "Because e-commerce is growing", "Because cloud computing is cheap"], correct: 0 },
+    { q: "What does cloud computing allow businesses to do?", options: ["Store data offline", "Operate remotely", "Sell products in stores", "Reduce innovation"], correct: 1 },
+    { q: "What is the main message of the passage?", options: ["Technology is always bad", "Technology has only benefits", "Technology has benefits but also concerns", "Technology is too expensive"], correct: 2 }
+  ]
+};
+
+/* =====================================================
+   LISTENING DATA
+   ===================================================== */
+const LISTENING = [
+  "Artificial intelligence is changing how we work.",
+  "Cybersecurity is important for banks.",
+  "Social media connects people worldwide.",
+  "Cloud computing allows remote work.",
+  "E-commerce has grown rapidly."
+];
+
+/* =====================================================
+   WRITING DATA
+   ===================================================== */
+const WRITING = [
+  { prompt: "Some people think technology makes life easier. Others think it makes life more complicated. Discuss both views and give your opinion. Write at least 100 words.", keywords: ["technology", "easier", "complicated"], minWords: 80 },
+  { prompt: "Write about the impact of social media on society. Use the words: privacy, communication, information.", keywords: ["social media", "privacy", "communication"], minWords: 70 }
+];
+
+/* =====================================================
+   SPEAKING DATA
+   ===================================================== */
+const SPEAKING = [
+  { prompt: "Describe a piece of technology you use every day. You should say: what it is, how you use it, and why it is important to you.", keywords: ["technology", "use", "important"], minWords: 20 },
+  { prompt: "What are the advantages and disadvantages of social media? Give your opinion.", keywords: ["social media", "advantage", "disadvantage"], minWords: 20 }
+];
+
+/* =====================================================
+   GRAMMAR DATA
+   ===================================================== */
+const GRAMMAR = [
+  { q: "The internet ___ by millions of people every day.", options: ["is used", "uses", "is using"], correct: 0 },
+  { q: "If we ___ more technology, we would have fewer jobs.", options: ["use", "used", "will use"], correct: 1 },
+  { q: "Smartphones are ___ than computers for communication.", options: ["convenient", "more convenient", "most convenient"], correct: 1 },
+  { q: "The data ___ collected by the app.", options: ["is", "are", "be"], correct: 0 },
+  { q: "Social media ___ people to connect across the world.", options: ["allows", "allow", "allowing"], correct: 0 },
+  { q: "If she ___ the software, she would fix the problem.", options: ["knows", "knew", "will know"], correct: 1 },
+  { q: "Technology is ___ than ever before.", options: ["fast", "faster", "fastest"], correct: 1 },
+  { q: "The new device ___ in 2024.", options: ["was released", "released", "is releasing"], correct: 0 },
+  { q: "Many jobs ___ by automation in the future.", options: ["will be replaced", "will replace", "replace"], correct: 0 },
+  { q: "This is the ___ app I have ever used.", options: ["good", "better", "best"], correct: 2 }
+];
+
+/* =====================================================
+   GLOBAL STATE
+   ===================================================== */
+let xp = 0, correctGlobal = 0, totalGlobal = 0;
+
+function addXP(n) { xp += n; document.getElementById('xp').textContent = xp; }
+function updateGlobal() {
+  document.getElementById('aciertos').textContent = correctGlobal;
+  const pct = totalGlobal > 0 ? Math.round((correctGlobal / totalGlobal) * 100) : 0;
+  document.getElementById('porcentaje').textContent = pct;
+}
+
+/* =====================================================
+   NAVIGATION
+   ===================================================== */
+function mostrarVista(id, btn) {
+  document.querySelectorAll('.sidebar-item').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('.vista').forEach(v => v.classList.remove('activa'));
+  document.getElementById('vista' + id.charAt(0).toUpperCase() + id.slice(1)).classList.add('activa');
+  if (id === 'vocab') renderVocab();
+  if (id === 'reading') renderReading();
+  if (id === 'listening') renderListening();
+  if (id === 'writing') renderWriting();
+  if (id === 'speaking') renderSpeaking();
+  if (id === 'grammar') renderGrammar();
+  if (id === 'exam') renderExamStart();
+}
+
+/* =====================================================
+   VOCABULARY
+   ===================================================== */
+function renderVocab() {
+  const grid = document.getElementById('vocabGrid');
+  grid.innerHTML = VOCAB.map(v => `
+    <div class="vocab-card" onclick="speak('${v.word.replace(/'/g, "\\'")}')">
+      <div class="audio-indicator">🔊</div>
+      <span class="vocab-emoji">${v.emoji}</span>
+      <div class="vocab-palabra">${v.word}</div>
+      <div class="vocab-traduccion">${v.def}</div>
+    </div>
+  `).join('');
+}
+
+/* =====================================================
+   READING
+   ===================================================== */
+let readingAnswered = 0, readingCorrect = 0;
+function renderReading() {
+  const box = document.getElementById('readingBox');
+  readingAnswered = 0; readingCorrect = 0;
+  box.innerHTML = `
+    <h3>${READING.title}</h3>
+    <p>${READING.passage}</p>
+    <div class="reading-q">
+      <h4>Questions</h4>
+      ${READING.questions.map((q, i) => `
+        <div style="margin-bottom:20px;">
+          <p style="font-weight:700;color:var(--navy);margin-bottom:8px;">${i+1}. ${q.q}</p>
+          ${q.options.map((opt, j) => `
+            <div class="reading-opt" onclick="answerReading(this, ${j === q.correct}, ${i})">${opt}</div>
+          `).join('')}
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+window.answerReading = function(el, isCorrect, qIdx) {
+  if (el.dataset.done) return;
+  el.dataset.done = '1';
+  const parent = el.parentElement;
+  parent.querySelectorAll('.reading-opt').forEach(o => o.style.pointerEvents = 'none');
+  if (isCorrect) {
+    el.classList.add('correct');
+    readingCorrect++;
+    correctGlobal++;
+    addXP(10);
+  } else {
+    el.classList.add('wrong');
+    // highlight correct
+    const q = READING.questions[qIdx];
+    parent.querySelectorAll('.reading-opt')[q.correct].classList.add('correct');
+  }
+  readingAnswered++;
+  totalGlobal++;
+  updateGlobal();
+};
+
+/* =====================================================
+   LISTENING
+   ===================================================== */
+let listenIdx = 0, listenScore = 0, listenAnswered = false;
+function renderListening() {
+  listenIdx = 0; listenScore = 0; listenAnswered = false;
+  loadListenItem();
+}
+function loadListenItem() {
+  const cont = document.getElementById('dictContainer');
+  if (listenIdx >= LISTENING.length) {
+    const pct = Math.round((listenScore / LISTENING.length) * 100);
+    cont.innerHTML = `
+      <div class="exam-score">
+        <h2>🎧 Dictation Complete</h2>
+        <div class="big">${pct}%</div>
+        <div class="sub">${listenScore} of ${LISTENING.length} correct</div>
+        <button class="exam-btn" onclick="renderListening()">🔄 Try Again</button>
+      </div>
+    `;
+    return;
+  }
+  const sentence = LISTENING[listenIdx];
+  cont.innerHTML = `
+    <div class="dictation-box">
+      <h3>✍️ Dictation ${listenIdx+1} / ${LISTENING.length}</h3>
+      <p class="dictation-prompt">Listen and write the sentence.</p>
+      <button class="play-btn" id="listenPlay">▶ Play Audio</button>
+      <textarea class="dictation-textarea" id="listenInput" placeholder="Type what you hear..."></textarea>
+      <button class="dictation-check" id="listenCheck">✅ Check</button>
+      <div class="dictation-feedback" id="listenFeedback"></div>
+      <div style="margin-top:15px; display:none;" id="listenNextWrap">
+        <button class="exam-next" id="listenNext">Next →</button>
+      </div>
+    </div>
+  `;
+  const input = document.getElementById('listenInput');
+  const fb = document.getElementById('listenFeedback');
+  const check = document.getElementById('listenCheck');
+  const nextWrap = document.getElementById('listenNextWrap');
+  const next = document.getElementById('listenNext');
+  document.getElementById('listenPlay').onclick = () => speak(sentence);
+  speak(sentence);
+  check.onclick = () => {
+    if (listenAnswered) return;
+    listenAnswered = true;
+    const val = input.value.trim();
+    const sim = similarity(val, sentence);
+    if (sim >= 0.8) {
+      fb.textContent = '✅ Correct! +10 XP';
+      fb.className = 'dictation-feedback ok';
+      listenScore++;
+      correctGlobal++;
+      addXP(10);
+    } else {
+      fb.innerHTML = `❌ Incorrect. Answer: <strong>${sentence}</strong>`;
+      fb.className = 'dictation-feedback err';
+    }
+    totalGlobal++;
+    updateGlobal();
+    nextWrap.style.display = 'block';
+    check.disabled = true;
+    input.disabled = true;
+  };
+  next.onclick = () => { listenIdx++; listenAnswered = false; loadListenItem(); };
+}
+
+/* =====================================================
+   WRITING
+   ===================================================== */
+function renderWriting() {
+  const cont = document.getElementById('writingContainer');
+  cont.innerHTML = WRITING.map((w, i) => `
+    <div class="writing-box">
+      <h3>✍️ Prompt ${i+1}</h3>
+      <div class="writing-prompt">${w.prompt}</div>
+      <textarea class="writing-textarea" id="writeInput${i}" placeholder="Write your answer here..."></textarea>
+      <div class="word-count" id="wordCount${i}">Words: 0</div>
+      <button class="writing-check" onclick="checkWriting(${i})">✅ Check</button>
+      <div class="writing-feedback" id="writeFeedback${i}"></div>
+    </div>
+  `).join('');
+  // word count listeners
+  WRITING.forEach((w, i) => {
+    const ta = document.getElementById('writeInput' + i);
+    const wc = document.getElementById('wordCount' + i);
+    ta.addEventListener('input', () => {
+      const words = ta.value.trim().split(/\s+/).filter(Boolean).length;
+      wc.textContent = 'Words: ' + words;
+    });
+  });
+  window._writingData = WRITING;
+}
+
+window.checkWriting = function(idx) {
+  const w = window._writingData[idx];
+  const input = document.getElementById('writeInput' + idx);
+  const fb = document.getElementById('writeFeedback' + idx);
+  const words = input.value.trim().split(/\s+/).filter(Boolean);
+  if (words.length < w.minWords) {
+    fb.textContent = `❌ Write at least ${w.minWords} words. You have ${words.length}.`;
+    fb.className = 'writing-feedback err';
+    return;
+  }
+  const text = input.value.toLowerCase();
+  const hits = w.keywords.filter(k => text.includes(k.toLowerCase()));
+  if (hits.length >= 2) {
+    fb.textContent = '✅ Good! You used the key vocabulary. +10 XP';
+    fb.className = 'writing-feedback ok';
+    correctGlobal++;
+    addXP(10);
+    totalGlobal++;
+    updateGlobal();
+  } else {
+    fb.textContent = '❌ Try to use these words: ' + w.keywords.join(', ');
+    fb.className = 'writing-feedback err';
+  }
+};
+
+/* =====================================================
+   SPEAKING
+   ===================================================== */
+let recognition = null;
+if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  recognition = new SR();
+  recognition.lang = 'en-US';
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 3;
+}
+
+function renderSpeaking() {
+  const cont = document.getElementById('speakingContainer');
+  cont.innerHTML = SPEAKING.map((s, i) => `
+    <div class="speaking-box">
+      <h3>🎙️ Speaking Prompt ${i+1}</h3>
+      <div class="speaking-prompt">${s.prompt}</div>
+      <div class="speaking-controls">
+        <button class="mic-btn" id="micBtn${i}" onclick="startSpeaking(${i})">🎙️</button>
+        <button class="play-btn" style="padding:10px 20px;font-size:0.9rem;" onclick="speak('${s.prompt.replace(/'/g, "\\'")}')">🔊 Hear Prompt</button>
+      </div>
+      <div class="speaking-transcript" id="speakTranscript${i}">Click the microphone and speak.</div>
+      <div class="speaking-feedback" id="speakFeedback${i}"></div>
+    </div>
+  `).join('');
+  window._speakingData = SPEAKING;
+}
+
+window.startSpeaking = function(idx) {
+  const s = window._speakingData[idx];
+  const mic = document.getElementById('micBtn' + idx);
+  const tr = document.getElementById('speakTranscript' + idx);
+  const fb = document.getElementById('speakFeedback' + idx);
+  if (!recognition) {
+    fb.textContent = 'Speech recognition not available. Please use Chrome.';
+    fb.className = 'speaking-feedback err';
+    return;
+  }
+  mic.classList.add('listening');
+  tr.textContent = 'Listening...';
+  fb.textContent = '';
+  fb.className = 'speaking-feedback';
+  recognition.onresult = (e) => {
+    const transcript = e.results[0][0].transcript;
+    tr.textContent = 'You said: "' + transcript + '"';
+    const text = transcript.toLowerCase();
+    const hits = s.keywords.filter(k => text.includes(k.toLowerCase()));
+    if (hits.length >= 1) {
+      fb.textContent = '✅ Good! You used key vocabulary. +10 XP';
+      fb.className = 'speaking-feedback ok';
+      correctGlobal++;
+      addXP(10);
+      totalGlobal++;
+      updateGlobal();
+    } else {
+      fb.textContent = '❌ Try to include: ' + s.keywords.join(', ');
+      fb.className = 'speaking-feedback err';
+    }
+  };
+  recognition.onerror = () => {
+    mic.classList.remove('listening');
+    fb.textContent = 'Error. Please try again.';
+    fb.className = 'speaking-feedback err';
+  };
+  recognition.onend = () => {
+    mic.classList.remove('listening');
+  };
+  try { recognition.start(); } catch(e) { mic.classList.remove('listening'); }
+};
+
+/* =====================================================
+   GRAMMAR
+   ===================================================== */
+function renderGrammar() {
+  const cont = document.getElementById('grammarContainer');
+  cont.innerHTML = GRAMMAR.map((g, i) => `
+    <div class="grammar-box">
+      <h3>📝 Question ${i+1}</h3>
+      <div class="grammar-q">${g.q}</div>
+      <div class="grammar-opts">
+        ${g.options.map((opt, j) => `
+          <div class="grammar-opt" onclick="answerGrammar(this, ${j === g.correct}, ${i})">${opt}</div>
+        `).join('')}
+      </div>
+      <div class="grammar-feedback" id="grammarFeedback${i}"></div>
+    </div>
+  `).join('');
+}
+
+window.answerGrammar = function(el, isCorrect, qIdx) {
+  if (el.dataset.done) return;
+  el.dataset.done = '1';
+  const parent = el.parentElement;
+  parent.querySelectorAll('.grammar-opt').forEach(o => o.style.pointerEvents = 'none');
+  const fb = document.getElementById('grammarFeedback' + qIdx);
+  if (isCorrect) {
+    el.classList.add('correct');
+    fb.textContent = '✅ Correct! +10 XP';
+    fb.style.color = 'var(--verde)';
+    correctGlobal++;
+    addXP(10);
+  } else {
+    el.classList.add('wrong');
+    const correct = GRAMMAR[qIdx].correct;
+    parent.querySelectorAll('.grammar-opt')[correct].classList.add('correct');
+    fb.textContent = '❌ Incorrect.';
+    fb.style.color = 'var(--rojo)';
+  }
+  totalGlobal++;
+  updateGlobal();
+};
+
+/* =====================================================
+   EXAM SIMULATION
+   ===================================================== */
+let examQuestions = [], examIndex = 0, examCorrect = 0, examTotal = 0, examAnswered = false;
+
+function renderExamStart() {
+  const cont = document.getElementById('examContainer');
+  cont.innerHTML = `
+    <div class="exam-start">
+      <h2>🎯 Exam Simulation</h2>
+      <p>20 questions: 10 multiple choice + 5 dictation + 5 reading comprehension.</p>
+      <button class="exam-btn" onclick="startExam()">🚀 Start Exam</button>
+    </div>
+  `;
+}
+
+function startExam() {
+  examQuestions = [];
+  // 10 MCQ from grammar + vocab
+  const mcqPool = GRAMMAR.map(g => ({ type: 'mcq', question: g.q, options: g.options, correct: g.correct }));
+  shuffle(mcqPool);
+  examQuestions.push(...mcqPool.slice(0, 10));
+
+  // 5 dictation
+  const dictPool = LISTENING.map(s => ({ type: 'dict', sentence: s }));
+  shuffle(dictPool);
+  examQuestions.push(...dictPool.slice(0, 5));
+
+  // 5 reading comprehension
+  const readPool = READING.questions.map(q => ({ type: 'read', question: q.q, options: q.options, correct: q.correct }));
+  shuffle(readPool);
+  examQuestions.push(...readPool.slice(0, 5));
+
+  shuffle(examQuestions);
+  examIndex = 0; examCorrect = 0; examTotal = examQuestions.length; examAnswered = false;
+  renderExamQuestion();
+}
+
+function renderExamQuestion() {
+  const cont = document.getElementById('examContainer');
+  if (examIndex >= examQuestions.length) { renderExamScore(); return; }
+  const q = examQuestions[examIndex];
+  examAnswered = false;
+  let html = '';
+  if (q.type === 'mcq' || q.type === 'read') {
+    html = `
+      <div class="exam-q-type ${q.type === 'mcq' ? 'mcq' : 'mcq'}">${q.type === 'mcq' ? 'Multiple Choice' : 'Reading'}</div>
+      <div class="exam-q-text">${q.question}</div>
+      <div class="exam-options">
+        ${q.options.map((opt, i) => `
+          <button class="exam-opt" onclick="answerExam(this, ${i === q.correct}, ${i})">${opt}</button>
+        `).join('')}
+      </div>
+    `;
+  } else if (q.type === 'dict') {
+    html = `
+      <div class="exam-q-type dict">Dictation</div>
+      <div class="exam-q-text">Listen and write the sentence.</div>
+      <button class="play-btn" id="examDictPlay">▶ Play Audio</button>
+      <textarea class="dictation-textarea" id="examDictInput" placeholder="Type what you hear..."></textarea>
+      <button class="dictation-check" id="examDictCheck">✅ Check</button>
+      <div class="dictation-feedback" id="examDictFeedback"></div>
+    `;
+  }
+  cont.innerHTML = `
+    <div class="exam-container">
+      <div class="exam-question-card">
+        <div class="exam-nav">
+          <div class="exam-progress">Question ${examIndex+1} / ${examQuestions.length}</div>
+          <div class="exam-progress">✅ ${examCorrect}</div>
+        </div>
+        ${html}
+        <div class="exam-nav" style="margin-top:20px;">
+          <button class="exam-next" id="examNextBtn" disabled>Next →</button>
+        </div>
+      </div>
+    </div>
+  `;
+  if (q.type === 'dict') {
+    document.getElementById('examDictPlay').onclick = () => speak(q.sentence);
+    speak(q.sentence);
+    document.getElementById('examDictCheck').onclick = () => {
+      if (examAnswered) return;
+      examAnswered = true;
+      const input = document.getElementById('examDictInput');
+      const fb = document.getElementById('examDictFeedback');
+      const val = input.value.trim();
+      const sim = similarity(val, q.sentence);
+      if (sim >= 0.8) {
+        fb.textContent = '✅ Correct!';
+        fb.className = 'dictation-feedback ok';
+        examCorrect++;
+      } else {
+        fb.innerHTML = `❌ Incorrect. Answer: <strong>${q.sentence}</strong>`;
+        fb.className = 'dictation-feedback err';
+      }
+      document.getElementById('examNextBtn').disabled = false;
+      document.getElementById('examDictCheck').disabled = true;
+      input.disabled = true;
+    };
+  }
+  document.getElementById('examNextBtn').onclick = () => { examIndex++; renderExamQuestion(); };
+}
+
+window.answerExam = function(btn, isCorrect, idx) {
+  if (examAnswered) return;
+  examAnswered = true;
+  const opts = btn.parentElement.querySelectorAll('.exam-opt');
+  opts.forEach(o => o.disabled = true);
+  if (isCorrect) { btn.classList.add('correct'); examCorrect++; }
+  else {
+    btn.classList.add('wrong');
+    const q = examQuestions[examIndex];
+    opts[q.correct].classList.add('correct');
+  }
+  document.getElementById('examNextBtn').disabled = false;
+};
+
+function renderExamScore() {
+  const cont = document.getElementById('examContainer');
+  const pct = Math.round((examCorrect / examTotal) * 100);
+  cont.innerHTML = `
+    <div class="exam-score">
+      <h2>🏆 Exam Complete</h2>
+      <div class="big">${pct}%</div>
+      <div class="sub">${examCorrect} of ${examTotal} correct</div>
+      <div class="breakdown">
+        <div class="bd-item"><div class="val">${examCorrect}</div><div class="label">Correct</div></div>
+        <div class="bd-item"><div class="val">${examTotal - examCorrect}</div><div class="label">Wrong</div></div>
+        <div class="bd-item"><div class="val">${examTotal}</div><div class="label">Total</div></div>
+      </div>
+      <button class="exam-btn" onclick="startExam()">🔄 Retry</button>
+      <button class="exam-btn" style="background:var(--azul);margin-left:10px;" onclick="mostrarVista('home', null)">🏠 Home</button>
+    </div>
+  `;
+  totalGlobal += examTotal;
+  correctGlobal += examCorrect;
+  addXP(examCorrect * 10);
+  updateGlobal();
+}
+
+/* =====================================================
+   HELPERS
+   ===================================================== */
+function speak(text) {
+  if ('speechSynthesis' in window) {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.85;
+    const voices = speechSynthesis.getVoices();
+    const en = voices.find(v => v.lang === 'en-US') || voices.find(v => v.lang && v.lang.startsWith('en'));
+    if (en) u.voice = en;
+    speechSynthesis.speak(u);
+  }
+}
+
+function similarity(a, b) {
+  a = a.toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+  b = b.toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+  if (a === b) return 1;
+  if (!a || !b) return 0;
+  const wa = a.split(' '), wb = b.split(' ');
+  let match = 0;
+  const used = new Set();
+  wa.forEach(w => {
+    for (let i = 0; i < wb.length; i++) {
+      if (!used.has(i) && wb[i] === w) { match++; used.add(i); break; }
+    }
+  });
+  return (2 * match) / (wa.length + wb.length);
+}
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+}
+
+/* =====================================================
+   INIT
+   ===================================================== */
+// Default home view already active
+</script>
+</body>
+</html>
